@@ -1,0 +1,16 @@
+# Data Dictionary
+
+Raw file: `data/orders_raw.csv` (one row per order, 9060 rows before cleaning). Defect counts come from `outputs/part_a_results.txt`. All data is synthetic.
+
+| table | column | meaning | unit or allowed values | owning team | data-quality risk |
+|---|---|---|---|---|---|
+| orders_raw | order_id | Order number | Integer, 1 to 9000 | Data and Analytics | Duplicate rows: 60 exact copies of earlier rows (9060 raw rows against 9000 after de-duplication). Counting without dropping them would overstate orders by 60. |
+| orders_raw | store_id | Dark store that served the order | Integer, 1 to 12 | Dark-Store Operations | No defect planted, but a store belongs to one cluster only. Using store_id on its own would split each cluster in two with about 730 orders per store, which is too thin for stable rates. |
+| orders_raw | cluster | Dark-store cluster | Text. 6 true values: Andheri, Powai, Thane, Koramangala, Whitefield, HSR Layout | Dark-Store Operations | Inconsistent spellings: 17 distinct raw strings for 6 clusters (case, spaces, typos like "Kormangala", "White Field", "HSR"). Grouping before cleaning would split clusters. |
+| orders_raw | city | City of the dark store | Mumbai or Bengaluru | Regional Operations | No defect planted. It is fixed by cluster, so it adds no information beyond cluster and cannot be used to explain differences inside a city. |
+| orders_raw | category | Product category of the order | Text. 5 true values: Dairy & Bread, Fruits & Vegetables, Snacks & Beverages, Personal Care, Household | Category Management | Inconsistent spellings: 10 distinct raw strings for 5 categories (case differences and "and" written for "&"). One category per order, so mixed baskets are not visible. |
+| orders_raw | order_ts | Order timestamp | Text, YYYY-MM-DD HH:MM:SS, 5 October to 1 November 2026 | Data and Analytics | No defect planted, but it is text, not a date. The hour must be read from the text. The period is only four weeks, so weekly patterns rest on 4 repeats. |
+| orders_raw | items | Number of items in the order | Integer, 1 or more | Dark-Store Operations | No defect planted. It drives picking time but only counts lines, not weight or bulk, so it may understate effort for heavy baskets. |
+| orders_raw | distance_km | Distance from dark store to customer | Kilometres, 0.3 to 6.0 when valid | Last-Mile Delivery | Wrong-unit typing errors: 42 values above 10 km (valid values are at most 6.0). Left in, they would inflate the average distance and distort the regression. |
+| orders_raw | riders_per_open_order | Riders online per open order when the order was placed | Ratio, 0.2 and above | Last-Mile Delivery | No defect planted, but it moves with the time of day (low in the evening peak), so it overlaps with evening_peak and gives misleading coefficients if both are used. |
+| orders_raw | delivery_min | Minutes from order to delivery | Whole minutes, 3 to 90 when valid | Last-Mile Delivery | 266 blank values (not recorded) and 23 impossible values above 90 (extra zero typed). Blanks are dropped; impossible values are replaced by the valid median of 9.0000. If slow orders are the ones left blank, rates look better than they are. |
