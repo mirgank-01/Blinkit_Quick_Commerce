@@ -26,9 +26,9 @@ One framing point: Blinkit removed its "10-minute delivery" claim from its platf
 
 Three fixes to make first
 
-Fix replenishment into Mumbai and Bengaluru stores. Add mother-warehouse capacity and inbound slot management, and pre-position stock before peaks. Stockouts and split fulfilment are a cheaper fix than anything on the road.
-Redesign rider pay for density and peaks. Stop distance-linked incentives from punishing short dense-store trips, and add peak and rain bonuses plus a retention incentive. Dec 25 and Dec 31 are days away, so surge capacity planning is urgent now. I found no reports of strikes planned this year.
-Make the promise dynamic and honest. Set store-level ETAs from live load, rain and traffic, and throttle or pause serviceability when a store is overloaded instead of letting orders run late silently. This also removes the pressure on riders that regulators flagged.
+1. Fix replenishment into Mumbai and Bengaluru stores. Add mother-warehouse capacity and inbound slot management, and pre-position stock before peaks. Stockouts and split fulfilment are a cheaper fix than anything on the road.
+2. Redesign rider pay for density and peaks. Stop distance-linked incentives from punishing short dense-store trips, and add peak and rain bonuses plus a retention incentive. Dec 25 and Dec 31 are days away, so surge capacity planning is urgent now. I found no reports of strikes planned this year.
+3. Make the promise dynamic and honest. Set store-level ETAs from live load, rain and traffic, and throttle or pause serviceability when a store is overloaded instead of letting orders run late silently. This also removes the pressure on riders that regulators flagged.
 
 The ranking of the three fixes is my judgment, not something the sources state. The areas where Blinkit didn't deliver in Mumbai and Bengaluru come from a 2021 article, so I left them out.
 
