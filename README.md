@@ -42,7 +42,7 @@ sum of store_id = 59229
 | A | `code/part_a.py` | `outputs/fingerprint.txt`, `outputs/part_a_results.txt` | `docs/kpi_tree.md`, `docs/data_dictionary.md` |
 | B | `code/part_b.py` | `outputs/part_b_results.txt` and four tables | `docs/part_b_findings.md` |
 | C | `code/part_c.py` | `outputs/part_c_results.txt`, `outputs/part_c_regression.csv`, `outputs/part_c_residual_by_cluster.csv` | `docs/part_c_findings.md` |
-| D | none | none | `agent/` files, `docs/chart_spec.md`, `docs/executive_memo.md` |
+| D | none | none | `agent/agent_spec.md`, `agent/grounding_pack.md`, `agent/baseline_run.md`, `agent/run_1.md`, `agent/verification_log.md`, `docs/chart_spec.md`, `docs/executive_memo.md` |
 
 ## AI-help note
 
