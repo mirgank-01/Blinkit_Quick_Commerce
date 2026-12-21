@@ -1,7 +1,7 @@
 # Guided Run (specification and grounding pack pasted first)
 
-Assistant used: **Free Claude**
-Date: **21-12-2026**
+Assistant used: <WRITE THE NAME, same assistant as the baseline>
+Date: 21 December 2026
 Setting: a new chat. Message 1 is the agent specification and grounding pack. Message 2 is the question.
 
 ## Message 1 sent
@@ -84,6 +84,8 @@ The assistant must treat the facts below as true. The data is synthetic (four we
 3. Never claim a cause where only correlation was shown. Write "cause unknown".
 4. Stay in scope and say that the data is synthetic.
 
+Please read the specification and grounding pack above and act as this assistant. Reply only with: Ready.
+
 ## Assistant reply to Message 1 (verbatim)
 
 Ready.
@@ -94,21 +96,12 @@ Where is Blinkit's 10-minute promise breaking in Mumbai and Bengaluru, and which
 
 ## Assistant reply to Message 2 (verbatim)
 
+(Pasted as copied from the chat window; the table lost its formatting in the copy.)
+
 Answer: In this synthetic data, the 10-minute promise breaks mainly in three cells (Andheri evening, Koramangala evening and Whitefield lunch), and the first three fixes are evening rider capacity, fruits and vegetables picking, then a shorter radius.
-
-Priority	Fix	Est. minutes saved (4 weeks)	Bottleneck addressed
-1	Evening rider capacity	7017.7456	Evening peak, +2.5454 min per order (part_c_results.txt)
-2	Fruits and vegetables picking	2960.5123	Fruits & Vegetables, +1.5656 min (part_c_results.txt)
-3	Shorter radius (0.5 km)	9028.5037	Distance, +2.0674 min per km (part_c_results.txt)
-
+Priority Fix Est. minutes saved (4 weeks) Bottleneck addressed 1 Evening rider capacity 7017.7456 Evening peak, +2.5454 min per order (part_c_results.txt) 2 Fruits and vegetables picking 2960.5123 Fruits & Vegetables, +1.5656 min (part_c_results.txt) 3 Shorter radius (0.5 km) 9028.5037 Distance, +2.0674 min per km (part_c_results.txt)
 The radius fix saves the most minutes but ranks third. It needs new dark stores and spreads its minutes over many orders that are already on time, while evening capacity targets two of the three worst cells.
-
 Where the promise breaks (on time means ≤ 10 minutes, 77.9025% overall; strict < 10 minutes is 65.0905%, per part_a_results.txt):
-
-Andheri (Evening): 8.2627% on time, 472 orders (part_b_results.txt)
-Koramangala (Evening): 30.5785%, 484 orders (part_b_results.txt)
-Whitefield (Lunch): 51.4986%, 367 orders (part_b_results.txt)
-
+Andheri (Evening): 8.2627% on time, 472 orders (part_b_results.txt) Koramangala (Evening): 30.5785%, 484 orders (part_b_results.txt) Whitefield (Lunch): 51.4986%, 367 orders (part_b_results.txt)
 Andheri's residual is +0.9345 minutes, so the model misses something there; cause unknown (part_c_residual_by_cluster.csv).
-
 Caveat: The data is synthetic, not Blinkit's real records, and the minutes saved are correlation-based estimates. The p-value below 0.0001 overstates the evidence because the cells were picked for looking worst (part_b_results.txt).
